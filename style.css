@@ -1,0 +1,136 @@
+/* -------------------- إعداد الخلفية الأساسي والتأثيرات العامة -------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+#background-scene {
+    width: 100%;
+    height: 100%;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* خلفية متدرجة (جبال باهتة وخضرة عميقة) */
+    background: linear-gradient(to top, #2C5F2D 0%, #4CAF50 40%, #8BC34A 70%, #B2DFDB 100%); 
+}
+
+/* تأثير ضوء خافت (Vignette) لإضافة عمق */
+#scene-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 10vw rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* -------------------- تأثير كلمة "6wfi8" (تم تغيير الاسم من heba-text) -------------------- */
+#custom-text { /* *تغيير جديد: تم تغيير المُحدِّد* */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* *تغيير جديد: استخدام min() لضمان تجاوب حجم النص* */
+    transform: translate(-50%, -50%); 
+    font-size: min(10vw, 120px); /* حجم خط متجاوب (10vw كحد أقصى 120 بكسل) */
+    font-family: 'Times New Roman', serif; /* تغيير الخط لجعله "مزخرفًا" (يمكن تغييره) */
+    color: rgba(255, 255, 255, 0.85); /* لون أبيض فاتح لإبراز النص */
+    text-shadow: 0 0 1vw rgba(0, 0, 0, 0.5); /* ظل نصي خفيف */
+    z-index: 5; 
+    opacity: 0;
+    animation: fadeInText 4s ease-out 5s forwards; 
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* -------------------- حاوية الوردات (نقطة الانطلاق المشتركة) -------------------- */
+#garden-container {
+    position: absolute;
+    bottom: 0%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+}
+
+.rose {
+    position: absolute;
+    bottom: 0;
+    width: 0.5vw;
+    height: 0;
+    opacity: 1;
+    transform-origin: bottom center; 
+    z-index: 10;
+    /* سيتم تطبيق أنميشن الانتشار والالتفاف في الجافاسكريبت */
+}
+
+/* -------------------- تصميم الأغصان (الساق الطويلة) -------------------- */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: 55vh; 
+    background-color: #008000; 
+    border-radius: 50%;
+    box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.3); 
+    transform: scaleY(0); 
+    transform-origin: bottom;
+}
+
+/* -------------------- تصميم الوردة والبتلات (الجزء الملون) -------------------- */
+.petals {
+    position: absolute;
+    bottom: 55vh; 
+    left: -3vw; 
+    width: 6vw;
+    height: 6vw;
+    transform: scale(0) rotate(0deg); 
+    transform-origin: center;
+    opacity: 0;
+    transition: all 0.3s ease-out; 
+}
+
+/* البتلة الأساسية (يستخدم الآن المتغير --petal-color) */
+.petal {
+    position: absolute;
+    width: 3.5vw;
+    height: 3.5vw;
+    background: var(--petal-color, #FF0000); /* *تغيير جديد: استخدام متغير CSS للون* */
+    border-radius: 50% 50% 30% 30%; 
+    box-shadow: 0 0 0.8vw var(--shadow-color, rgba(255, 0, 0, 0.6)); /* *تغيير جديد: استخدام متغير CSS للظل* */
+    border: 1px solid rgba(0, 0, 0, 0.2); /* تحديد خفيف للجميع */
+    transition: transform 1.2s ease-out;
+}
+
+/* توزيع البتلات بشكل معقد */
+.petals > .petal:nth-child(1) { transform: rotate(0deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(2) { transform: rotate(40deg) translate(0, -1.8vw) scale(0.85); background: inherit; /* *تغيير جديد: يرث لون الأب* */ }
+.petals > .petal:nth-child(3) { transform: rotate(80deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(4) { transform: rotate(120deg) translate(0, -1.8vw) scale(0.85); background: inherit; /* *تغيير جديد: يرث لون الأب* */ }
+.petals > .petal:nth-child(5) { transform: rotate(160deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(6) { transform: rotate(200deg) translate(0, -1.8vw) scale(0.85); background: inherit; /* *تغيير جديد: يرث لون الأب* */ }
+.petals > .petal:nth-child(7) { transform: rotate(240deg) translate(0, -1.8vw); }
+
+/* -------------------- تعريف الـ Keyframes للأنميشن -------------------- */
+
+/* أنميشن انتشار الوردة عبر الشاشة */
+@keyframes spreadRose {
+    from { transform: translateX(0); }
+    /* يستخدم المتغيرات من الجافاسكريبت لضمان التجاوب والانتشار عبر الشاشة */
+    to { transform: translateX(calc(var(--x-offset) - 50%)) rotate(var(--rotation)); }
+}
+
+/* أنميشن تفتح وتوهج البتلات */
+@keyframes bloom {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.1) rotate(10deg); opacity: 1; } /* تفتح سريع مع اهتزاز خفيف */
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
